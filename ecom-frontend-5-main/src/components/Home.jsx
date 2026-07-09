@@ -91,45 +91,27 @@ const Home = ({ selectedCategory }) => {
           </h2>
         ) : (
           filteredProducts.map((product) => {
-            const { id, brand, name, price, productAvailable, imageUrl } =
-              product;
-            const cardStyle = {
-              width: "18rem",
-              height: "12rem",
-              boxShadow: "rgba(0, 0, 0, 0.24) 0px 2px 3px",
-              backgroundColor: productAvailable ? "#fff" : "#ccc",
-            };
+            const { id, brand, name, price, productAvailable, imageUrl, category } = product;
             return (
               <div
                 className="card mb-3"
                 style={{
-                  width: "250px",
-                  height: "360px",
-                  boxShadow: "0 4px 8px rgba(0,0,0,0.1)",
-                  borderRadius: "10px",
-                  overflow: "hidden", 
-                  backgroundColor: productAvailable ? "#fff" : "#ccc",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent:'flex-start',
-                  alignItems:'stretch'
+                  opacity: productAvailable ? 1 : 0.6,
                 }}
                 key={id}
               >
                 <Link
                   to={`/product/${id}`}
-                  style={{ textDecoration: "none", color: "inherit" }}
+                  style={{ textDecoration: "none", color: "inherit", display: "flex", flexDirection: "column", height: "100%" }}
                 >
                   <img
                     src={imageUrl}
                     alt={name}
                     style={{
                       width: "100%",
-                      height: "150px", 
-                      objectFit: "cover",  
-                      padding: "5px",
-                      margin: "0",
-                      borderRadius: "10px 10px 10px 10px", 
+                      height: "160px",
+                      objectFit: "cover",
+                      borderRadius: "14px 14px 0 0",
                     }}
                   />
                   <div
@@ -139,36 +121,24 @@ const Home = ({ selectedCategory }) => {
                       display: "flex",
                       flexDirection: "column",
                       justifyContent: "space-between",
-                      padding: "10px",
+                      padding: "14px",
                     }}
                   >
                     <div>
-                      <h5
-                        className="card-title"
-                        style={{ margin: "0 0 10px 0", fontSize: "1.2rem" }}
-                      >
+                      <h5 className="card-title" style={{ marginBottom: "4px" }}>
                         {name.toUpperCase()}
                       </h5>
-                      <i
-                        className="card-brand"
-                        style={{ fontStyle: "italic", fontSize: "0.8rem" }}
-                      >
-                        {"~ " + brand}
-                      </i>
+                      <i className="card-brand">{"~ " + brand}</i>
                     </div>
-                    <hr className="hr-line" style={{ margin: "10px 0" }} />
+                    <hr className="hr-line" />
                     <div className="home-cart-price">
-                      <h5
-                        className="card-text"
-                        style={{ fontWeight: "600", fontSize: "1.1rem",marginBottom:'5px' }}
-                      >
-                        <i class="bi bi-currency-rupee"></i>
-                        {price}
+                      <h5 style={{ fontWeight: "700", fontSize: "1.05rem", marginBottom: "10px" }}>
+                        <i className="bi bi-currency-rupee"></i>
+                        {price.toLocaleString()}
                       </h5>
                     </div>
                     <button
                       className="btn-hover color-9"
-                      style={{margin:'10px 25px 0px '  }}
                       onClick={(e) => {
                         e.preventDefault();
                         addToCart(product);
@@ -176,7 +146,7 @@ const Home = ({ selectedCategory }) => {
                       disabled={!productAvailable}
                     >
                       {productAvailable ? "Add to Cart" : "Out of Stock"}
-                    </button> 
+                    </button>
                   </div>
                 </Link>
               </div>
